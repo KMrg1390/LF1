@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Firmenliste Nachhaltigkeit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<style>
+:root{
+  --bg:#f6f7f2; --surface:#ffffff; --fg:#2b3229; --muted:#5f6a5c; --line:#dde3d6;
+  --c:#4f8a5b; --c-soft:#e1efe3;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1b201b; --surface:#232a23; --fg:#e7ece3; --muted:#a8b3a3; --line:#364036; --c:#86c492; --c-soft:#24362a; color-scheme:dark }}
+:root[data-theme="dark"]{--bg:#1b201b; --surface:#232a23; --fg:#e7ece3; --muted:#a8b3a3; --line:#364036; --c:#86c492; --c-soft:#24362a; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:1.0625rem;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:52rem;margin:0 auto;padding-block:2rem 3rem;display:grid;gap:1.25rem}
+h1{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--font-display);font-size:1.3rem;line-height:1.2;margin:.6rem 0 0}
+p{margin:0}
+.back{justify-self:start;font-weight:700;text-decoration:none;color:var(--muted);padding:.4rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.back:hover{color:var(--fg)}
+.kicker{color:var(--c);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.task{background:var(--c-soft);border-radius:12px;padding:.85rem 1rem}
+.task b{color:var(--c)}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
+
+.firmen{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.75rem}
+.firma{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.firma.wahl{border-color:var(--c);box-shadow:0 0 0 3px var(--c-soft)}
+.firma strong{font-family:var(--font-display);font-size:1.15rem;line-height:1.25}
+.firma small{color:var(--muted);font-size:.88rem;line-height:1.4}
+.go,.zufall{text-decoration:none;margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-size:.92rem;font-weight:700;
+  color:var(--c);background:transparent;border:1.5px solid var(--c);border-radius:10px;padding:.5rem .8rem;cursor:pointer}
+.go:hover,.zufall:hover{background:var(--c-soft)}
+.go svg{width:1rem;height:1rem;flex:none}
+.zufall{justify-self:start;margin-top:0}
+.note{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html#ls-2">← Zurück zu Lernsituation 2</a>
+  <span class="kicker">LF 1.2 · AB 3 · Nachhaltigkeitsprojekte</span>
+  <h1>Firmenliste: Suchen Sie sich ein Unternehmen aus</h1>
+  <p class="task"><b>So geht’s:</b> Suchen Sie sich ein Unternehmen aus. Öffnen Sie die Nachhaltigkeitsseite und lesen Sie, was das Unternehmen für die Nachhaltigkeit tut. Füllen Sie danach das Arbeitsblatt AB 3 aus.</p>
+  <button class="zufall" id="zufall" type="button">Ich kann mich nicht entscheiden: zufällig auswählen</button>
+  <p id="meldung" aria-live="polite"></p>
+
+  <h2 id="h-handel">Handel</h2>
+  <ul class="firmen" aria-labelledby="h-handel">
+    <li class="firma"><strong>REWE Group</strong><a class="go" href="https://nachhaltigkeit.rewe.de/" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>dm-drogerie markt</strong><a class="go" href="https://newsroom.dm.de/subjects/nachhaltigkeit-csr" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>IKEA Deutschland</strong><a class="go" href="https://www.ikea.com/de/de/this-is-ikea/climate-environment/nachhaltigkeitsstrategie-pubfea4c210/" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>H&amp;M</strong><a class="go" href="https://www2.hm.com/de_de/nachhaltigkeit-bei-hm/our-work/innovate/all-stars.html" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>EDEKA</strong><a class="go" href="https://www.edeka.de/nachhaltigkeit/" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>Lidl / Schwarz Gruppe</strong><a class="go" href="https://unternehmen.lidl.de/verantwortung" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+  </ul>
+
+  <h2 id="h-industrie">Industrie und Technologie</h2>
+  <ul class="firmen" aria-labelledby="h-industrie">
+    <li class="firma"><strong>BMW Group</strong><a class="go" href="https://www.bmwgroup.com/de/nachhaltigkeit.html" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>Siemens</strong><a class="go" href="https://www.siemens.com/de/de/unternehmen/nachhaltigkeit.html" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>SAP</strong><a class="go" href="https://www.sap.com/germany/products/sustainability/our-approach.html" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>Bosch</strong><a class="go" href="https://www.bosch.de/unternehmen/unsere-verantwortung/" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>Deutsche Bahn</strong><a class="go" href="https://nachhaltigkeit.deutschebahn.com/de" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>Volkswagen</strong><a class="go" href="https://www.volkswagen.de/de/elektrofahrzeuge/nachhaltigkeit.html" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+  </ul>
+
+  <h2 id="h-berlin">Berlin und Ausbildung</h2>
+  <ul class="firmen" aria-labelledby="h-berlin">
+    <li class="firma"><strong>BVG</strong><a class="go" href="https://www.bvg.de/de/unternehmen/ueber-uns/gesellschaftliche-verantwortung/nachhaltigkeit" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>BSR (Stadtreinigung)</strong><a class="go" href="https://nachhaltigkeit.bsr.de/ganzheitlich-grun/" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>Vattenfall Wärme Berlin</strong><a class="go" href="https://group.vattenfall.com/de/nachhaltigkeit" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>Zalando</strong><small>Achtung: Die Seite ist auf Englisch. Nutzen Sie den Übersetzer in Ihrem Browser.</small><a class="go" href="https://corporate.zalando.com/en/sustainability" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>GASAG</strong><a class="go" href="https://www.gasag-gruppe.de/ueber-uns/strategie/nachhaltigkeit/" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+    <li class="firma"><strong>Berliner Wasserbetriebe</strong><a class="go" href="https://www.bwb.de/nachhaltigkeit" target="_blank" rel="noopener">Nachhaltigkeitsseite öffnen</a></li>
+  </ul>
+
+  <p class="note">Die Links führen zu den Webseiten der Unternehmen und öffnen sich in einem neuen Fenster (Stand: November 2026). Internetadressen können sich ändern. Funktioniert ein Link nicht, suchen Sie im Internet nach dem Namen des Unternehmens und dem Wort „Nachhaltigkeit“.</p>
+</div>
+<script>
+(function(){
+  var karten=[].slice.call(document.querySelectorAll(".firma")), meldung=document.getElementById("meldung");
+  document.getElementById("zufall").addEventListener("click",function(){
+    karten.forEach(function(k){k.classList.remove("wahl")});
+    var k=karten[Math.floor(Math.random()*karten.length)];
+    k.classList.add("wahl");
+    meldung.textContent="Der Zufall schlägt vor: "+k.querySelector("strong").textContent+".";
+    k.scrollIntoView({block:"center",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    k.querySelector("a").focus({preventScroll:true});
+  });
+})();
+</script>
+</body>
+</html>

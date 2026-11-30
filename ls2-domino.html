@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Domino Nachhaltigkeit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<style>
+:root{
+  --bg:#f6f7f2; --surface:#ffffff; --fg:#2b3229; --muted:#5f6a5c; --line:#dde3d6;
+  --c:#4f8a5b; --c-soft:#e1efe3; --warn:#a8463c; --warn-soft:#f6e3e0;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1b201b; --surface:#232a23; --fg:#e7ece3; --muted:#a8b3a3; --line:#364036; --c:#86c492; --c-soft:#24362a; --warn:#e9a096; --warn-soft:#3b2623; color-scheme:dark }}
+:root[data-theme="dark"]{--bg:#1b201b; --surface:#232a23; --fg:#e7ece3; --muted:#a8b3a3; --line:#364036; --c:#86c492; --c-soft:#24362a; --warn:#e9a096; --warn-soft:#3b2623; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:1.0625rem;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:46rem;margin:0 auto;padding-block:2rem 3rem;display:grid;gap:1.25rem}
+h1{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--font-display);font-size:1.2rem;line-height:1.2;margin:0}
+p{margin:0}
+.back{justify-self:start;font-weight:700;text-decoration:none;color:var(--muted);padding:.4rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.back:hover{color:var(--fg)}
+.kicker{color:var(--c);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.task{background:var(--c-soft);border-radius:12px;padding:.85rem 1rem}
+.task b{color:var(--c)}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
+
+.brett{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1rem;display:grid;gap:.9rem}
+.stand{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
+.stand b{color:var(--fg)}
+.kette,.vorrat{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.stein{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);width:100%;text-align:left;font:inherit;color:inherit;
+  background:var(--surface);border:2px solid var(--fg);border-radius:10px;padding:0;overflow:hidden}
+.stein span{padding:.65rem .8rem;display:flex;align-items:center;min-width:0;overflow-wrap:anywhere}
+.stein .links{font-size:.95rem;border-right:2px solid var(--fg)}
+.stein .rechts{font-family:var(--font-display);font-weight:700;font-size:1.1rem;justify-content:center;text-align:center;background:var(--c-soft)}
+.stein .marke{font-family:var(--font-display);font-weight:700;letter-spacing:.12em;justify-content:center}
+.kette .stein{border-color:var(--c)}
+.kette .stein .links{border-right-color:var(--c)}
+.kette li:last-child .stein .rechts{outline:3px solid var(--c);outline-offset:-3px}
+button.stein{cursor:pointer}
+button.stein:hover{background:var(--c-soft)}
+button.stein.falsch{border-color:var(--warn);animation:wackeln .35s}
+button.stein.falsch .links{border-right-color:var(--warn)}
+@keyframes wackeln{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion: reduce){button.stein.falsch{animation:none}}
+.gesucht{font-weight:700}
+.meldung{min-height:1.5em;font-weight:700}
+.meldung.gut{color:var(--c)}
+.meldung.schlecht{color:var(--warn)}
+.fertig{background:var(--c-soft);border-radius:12px;padding:1rem;display:grid;gap:.6rem}
+.knopf{justify-self:start;font:inherit;font-size:.92rem;font-weight:700;color:var(--c);background:transparent;border:1.5px solid var(--c);border-radius:10px;padding:.5rem .8rem;cursor:pointer}
+.knopf:hover{background:var(--surface)}
+@media (max-width:560px){.stein{grid-template-columns:1fr}.stein .links{border-right:0;border-bottom:2px solid var(--fg)}.kette .stein .links{border-bottom-color:var(--c)}button.stein.falsch .links{border-bottom-color:var(--warn)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html#ls-2">← Zurück zu Lernsituation 2</a>
+  <span class="kicker">LF 1.2 · Online-Übung</span>
+  <h1>Domino: Begriffe zur Nachhaltigkeit</h1>
+  <p class="task"><b>So geht’s:</b> Auf dem letzten Stein der Kette steht rechts ein Begriff. Suchen Sie bei den übrigen Steinen die passende Erklärung und tippen Sie diesen Stein an. So legen Sie Stein für Stein eine Kette von START bis ENDE.</p>
+
+  <section class="brett" aria-label="Domino">
+    <p class="stand"><span>Gelegt: <b id="gelegt">1</b> von <b id="alle">8</b></span><span>Fehlversuche: <b id="fehler">0</b></span></p>
+    <h2>Ihre Kette</h2>
+    <ol class="kette" id="kette"></ol>
+    <p class="gesucht" id="gesucht"></p>
+    <p class="meldung" id="meldung" role="status" aria-live="polite"></p>
+    <h2 id="h-vorrat">Übrige Steine</h2>
+    <ul class="vorrat" id="vorrat" aria-labelledby="h-vorrat"></ul>
+    <div class="fertig" id="fertig" hidden>
+      <p><b>Geschafft!</b> <span id="bilanz"></span></p>
+      <button class="knopf" id="neu" type="button">Noch einmal spielen</button>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  // Begriff und Erklärung gehören zusammen. Die Reihenfolge hier ist die Reihenfolge der Kette.
+  var paare=[
+    ["Nachhaltigkeit","Die Fähigkeit, Ressourcen so zu nutzen, dass sie für zukünftige Generationen erhalten bleiben."],
+    ["Umweltschutz","Maßnahmen und Aktivitäten, die darauf abzielen, die Umwelt zu bewahren und zu schützen."],
+    ["Ressourcen","Materialien oder Elemente, die zur Herstellung von Gütern und zur Erfüllung menschlicher Bedürfnisse verwendet werden, einschließlich natürlicher Ressourcen wie Wasser, Luft und Holz."],
+    ["Erneuerbare Energie","Energie, die aus natürlichen Prozessen stammt und ständig erneuert werden kann, wie Sonnenlicht, Wind oder Wasserkraft."],
+    ["Klimawandel","Langfristige Veränderungen des Klimas, die vor allem durch menschliche Aktivitäten verursacht werden und Auswirkungen auf die Erde und ihre Ökosysteme haben."],
+    ["Recycling","Der Prozess, Abfallmaterialien wiederzuverwenden, um neue Produkte zu schaffen und Ressourcen zu sparen."],
+    ["Treibhausgase","Gase, die in der Erdatmosphäre Wärme speichern und zur globalen Erwärmung beitragen, darunter Kohlendioxid und Methan."]
+  ];
+  // Stein n: links die Erklärung zum Begriff davor, rechts der nächste Begriff
+  var steine=[];
+  for(var n=0;n<=paare.length;n++){
+    steine.push({links:n===0?"START":paare[n-1][1], rechts:n===paare.length?"ENDE":paare[n][0], marke:n===0?"links":(n===paare.length?"rechts":"")});
+  }
+  var kette=document.getElementById("kette"), vorrat=document.getElementById("vorrat"), meldung=document.getElementById("meldung"),
+      gesucht=document.getElementById("gesucht"), fertig=document.getElementById("fertig"), liegt=0, fehler=0;
+  document.getElementById("alle").textContent=steine.length;
+
+  function baue(stein,alsKnopf){
+    var el=document.createElement(alsKnopf?"button":"div"); el.className="stein"; if(alsKnopf) el.type="button";
+    var l=document.createElement("span"); l.className="links"+(stein.marke==="links"?" marke":""); l.textContent=stein.links;
+    var r=document.createElement("span"); r.className="rechts"+(stein.marke==="rechts"?" marke":""); r.textContent=stein.rechts;
+    el.appendChild(l); el.appendChild(r); return el;
+  }
+  function lege(nr){
+    var li=document.createElement("li"); li.appendChild(baue(steine[nr],false)); kette.appendChild(li); liegt=nr;
+    document.getElementById("gelegt").textContent=liegt+1;
+  }
+  function frage(){
+    gesucht.textContent=liegt<steine.length-1?"Gesucht: der Stein mit der Erklärung zu „"+steine[liegt].rechts+"“.":"";
+  }
+  function mische(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+  function start(){
+    kette.textContent=""; vorrat.textContent=""; fehler=0; document.getElementById("fehler").textContent="0";
+    meldung.textContent=""; meldung.className="meldung"; fertig.hidden=true; document.getElementById("h-vorrat").hidden=false;
+    lege(0);
+    var rest=[]; for(var n=1;n<steine.length;n++) rest.push(n);
+    // nicht zufällig schon in der richtigen Reihenfolge anzeigen
+    do{ mische(rest); }while(rest.every(function(v,i){return v===i+1}));
+    rest.forEach(function(nr){
+      var li=document.createElement("li"), b=baue(steine[nr],true);
+      b.setAttribute("aria-label","Stein anlegen. Erklärung: "+steine[nr].links+" Begriff rechts: "+steine[nr].rechts);
+      b.addEventListener("click",function(){waehle(nr,li,b)});
+      li.appendChild(b); vorrat.appendChild(li);
+    });
+    frage();
+  }
+  function waehle(nr,li,b){
+    if(nr===liegt+1){
+      li.remove(); lege(nr);
+      if(liegt===steine.length-1){
+        meldung.textContent=""; gesucht.textContent="";
+        document.getElementById("bilanz").textContent="Sie haben alle "+steine.length+" Steine richtig gelegt"+(fehler===0?", ganz ohne Fehlversuch.":(fehler===1?" und dabei einen Fehlversuch gebraucht.":" und dabei "+fehler+" Fehlversuche gebraucht."));
+        document.getElementById("h-vorrat").hidden=true; fertig.hidden=false; document.getElementById("neu").focus();
+      }else{
+        meldung.className="meldung gut"; meldung.textContent="Richtig! Der Stein passt.";
+        frage();
+        var naechster=vorrat.querySelector("button"); if(naechster) naechster.focus({preventScroll:true});
+      }
+    }else{
+      fehler++; document.getElementById("fehler").textContent=fehler;
+      meldung.className="meldung schlecht";
+      meldung.textContent="Das passt noch nicht zu „"+steine[liegt].rechts+"“. Lesen Sie die Erklärungen noch einmal genau.";
+      b.classList.remove("falsch"); void b.offsetWidth; b.classList.add("falsch");
+      setTimeout(function(){b.classList.remove("falsch")},900);
+    }
+  }
+  document.getElementById("neu").addEventListener("click",start);
+  start();
+})();
+</script>
+</body>
+</html>

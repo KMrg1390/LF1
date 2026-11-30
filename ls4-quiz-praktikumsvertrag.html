@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quiz zum Praktikumsvertrag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<style>
+:root{
+  --bg:#f6f7f2; --surface:#ffffff; --fg:#2b3229; --muted:#5f6a5c; --line:#dde3d6;
+  --c:#4f86a0; --c-soft:#e1edf2; --gut:#3f7d4c; --gut-soft:#e1efe3; --warn:#a8463c; --warn-soft:#f6e3e0;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1b201b; --surface:#232a23; --fg:#e7ece3; --muted:#a8b3a3; --line:#364036; --c:#86bcd6; --c-soft:#223441; --gut:#86c492; --gut-soft:#24362a; --warn:#e9a096; --warn-soft:#3b2623; color-scheme:dark }}
+:root[data-theme="dark"]{--bg:#1b201b; --surface:#232a23; --fg:#e7ece3; --muted:#a8b3a3; --line:#364036; --c:#86bcd6; --c-soft:#223441; --gut:#86c492; --gut-soft:#24362a; --warn:#e9a096; --warn-soft:#3b2623; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:1.0625rem;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:46rem;margin:0 auto;padding-block:2rem 3rem;display:grid;gap:1.25rem}
+h1{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--font-display);font-size:1.3rem;line-height:1.3;margin:0;font-weight:500}
+p{margin:0}
+.back{justify-self:start;font-weight:700;text-decoration:none;color:var(--muted);padding:.4rem .8rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.back:hover{color:var(--fg)}
+.kicker{color:var(--c);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.task{background:var(--c-soft);border-radius:12px;padding:.85rem 1rem}
+.task b{color:var(--c)}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
+.karte{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.1rem;display:grid;gap:1rem}
+.stand{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
+.stand b{color:var(--fg)}
+.balken{height:.5rem;border-radius:999px;background:var(--c-soft);overflow:hidden}
+.balken i{display:block;height:100%;width:0;background:var(--c);transition:width .25s ease}
+@media (prefers-reduced-motion: reduce){.balken i{transition:none}}
+.vor{color:var(--muted);font-size:.95rem}
+.vor:empty{display:none}
+.antworten{display:grid;gap:.6rem}
+.antworten.zwei{grid-template-columns:1fr 1fr}
+.antworten button{font:inherit;text-align:left;color:var(--fg);background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:.8rem 1rem;cursor:pointer;min-height:3.25rem}
+.antworten.zwei button{text-align:center;font-family:var(--font-display);font-weight:700;font-size:1.15rem}
+.antworten button:hover:not(:disabled){border-color:var(--c);background:var(--c-soft)}
+.antworten button:disabled{cursor:default;opacity:.75}
+.antworten button.richtig{border-color:var(--gut);background:var(--gut-soft);opacity:1}
+.antworten button.falsch{border-color:var(--warn);background:var(--warn-soft);opacity:1}
+.rueck{border-radius:12px;padding:.85rem 1rem;display:grid;gap:.35rem}
+.rueck.gut{background:var(--gut-soft)} .rueck.gut b{color:var(--gut)}
+.rueck.schlecht{background:var(--warn-soft)} .rueck.schlecht b{color:var(--warn)}
+.knopf{justify-self:start;font:inherit;font-size:.95rem;font-weight:700;color:var(--c);background:transparent;border:1.5px solid var(--c);border-radius:10px;padding:.55rem .9rem;cursor:pointer}
+.knopf:hover{background:var(--c-soft)}
+.ende{display:grid;gap:.75rem}
+.ende strong{font-family:var(--font-display);font-size:1.5rem}
+@media (max-width:420px){.antworten.zwei{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html#ls-4">← Zurück zu Lernsituation 4</a>
+  <span class="kicker">LF 1.4 · Online-Übung 2</span>
+  <h1>Quiz: Kennen Sie den Praktikumsvertrag?</h1>
+  <p class="task"><b>So geht’s:</b> Lesen Sie die Frage und tippen Sie die richtige Antwort an. Nach jeder Antwort sehen Sie, ob sie stimmt und wo es im Praktikumsvertrag steht.</p>
+
+  <section class="karte" aria-label="Übung">
+    <p class="stand"><span>Aufgabe <b id="nr">1</b> von <b id="alle"></b></span><span>Richtig: <b id="punkte">0</b></span></p>
+    <div class="balken" aria-hidden="true"><i id="balken"></i></div>
+    <div id="spiel" style="display:grid;gap:1rem">
+      <p class="vor" id="vor"></p>
+      <h2 id="frage" tabindex="-1"></h2>
+      <div class="antworten" id="antworten"></div>
+      <div class="rueck" id="rueck" role="status" aria-live="polite" hidden></div>
+      <button class="knopf" id="weiter" type="button" hidden>Weiter</button>
+    </div>
+    <div class="ende" id="ende" hidden>
+      <strong id="ergebnis"></strong>
+      <p id="urteil"></p>
+      <button class="knopf" id="neu" type="button">Noch einmal üben</button>
+    </div>
+  </section>
+  <p style="font-size:.85rem;color:var(--muted)">Grundlage dieses Quiz sind die Punkte 1 bis 3.5 des Praktikumsvertrags in leichter Sprache aus Arbeitsblatt 1.</p>
+</div>
+<script>
+(function(){
+  // Jede Aufgabe: Text, Antworten, Nummer der richtigen Antwort (ab 0), Erklärung
+  var aufgaben=[
+    [
+      "Ein Praktikum ist …",
+      [
+        "eine schulische Veranstaltung.",
+        "ein Ferienjob.",
+        "der Beginn einer Ausbildung."
+      ],
+      0,
+      "Punkt 1: Ein Praktikum ist eine schulische Veranstaltung."
+    ],
+    [
+      "Wie lang ist die tägliche Beschäftigungszeit im 1. Halbjahr mindestens?",
+      [
+        "6 Stunden",
+        "4 Stunden",
+        "9 Stunden"
+      ],
+      0,
+      "Punkt 1: Die tägliche Beschäftigungszeit beträgt im 1. Halbjahr mindestens 6 Stunden."
+    ],
+    [
+      "Kann ein Praktikum auch in unterrichtsfreien Zeiten stattfinden?",
+      [
+        "Ja. Die Schule muss das Praktikum auch dann betreuen.",
+        "Nein, niemals.",
+        "Ja. Dann ist die Schule nicht mehr zuständig."
+      ],
+      0,
+      "Punkt 1: Das Praktikum kann auch in unterrichtsfreien Zeiten durchgeführt werden. Die Schule muss es auch in dieser Zeit betreuen."
+    ],
+    [
+      "Wer leitet Sie im Praktikumsbetrieb an?",
+      [
+        "Ein Ausbilder oder eine Ausbilderin im Betrieb.",
+        "Niemand, Sie arbeiten allein.",
+        "Eine andere Praktikantin oder ein anderer Praktikant."
+      ],
+      0,
+      "Punkt 3.1: Im Betrieb gibt es einen Ausbilder für die Praktikantin oder den Praktikanten."
+    ],
+    [
+      "Im Praktikum passiert ein Arbeitsunfall. Was muss der Betrieb tun?",
+      [
+        "Sofort die Schule informieren.",
+        "Bis zum Ende des Praktikums warten.",
+        "Nichts, das ist Privatsache."
+      ],
+      0,
+      "Punkt 3.2: Im Falle eines Arbeitsunfalls ist die Schule sofort zu informieren."
+    ],
+    [
+      "Der Betrieb möchte das Praktikum vorzeitig kündigen. Was gilt?",
+      [
+        "Er muss Schule und Schülerin oder Schüler vorher informieren und anhören. Die Kündigung muss schriftlich sein.",
+        "Er kann die Praktikantin oder den Praktikanten einfach nach Hause schicken.",
+        "Er muss nur die Eltern anrufen."
+      ],
+      0,
+      "Punkt 3.3: Der Betrieb muss vorher informieren und anhören. Die Kündigung muss schriftlich sein."
+    ],
+    [
+      "Was bekommen Sie am Ende des Praktikums vom Betrieb?",
+      [
+        "Ein betriebliches Zertifikat über Ihren Kompetenzstand.",
+        "Einen Ausbildungsvertrag.",
+        "Ein Zeugnis der Schule."
+      ],
+      0,
+      "Punkt 3.4: Am Ende des Praktikums gibt der Betrieb ein betriebliches Zertifikat. Darin steht Ihr Kompetenzstand."
+    ],
+    [
+      "Der Betrieb hält sich nicht an die Praktikumsvorschriften. Was macht die Schule?",
+      [
+        "Sie beendet das Praktikum sofort und nennt die Gründe.",
+        "Sie wartet ab, bis das Praktikum vorbei ist.",
+        "Sie kann nichts tun."
+      ],
+      0,
+      "Punkt 2.2: Werden die Praktikumsvorschriften nicht eingehalten, muss die Schule das Praktikum sofort beenden."
+    ],
+    [
+      "Tarik soll im Praktikum eine ganze Woche nur den Hof fegen. Mit einem Ausbildungsberuf hat das nichts zu tun. Welche Regel passt dazu?",
+      [
+        "Die Aufgaben müssen sich auf einen Ausbildungsberuf beziehen.",
+        "Am Ende gibt es ein Zertifikat.",
+        "Die Schule hält Kontakt zum Betrieb."
+      ],
+      0,
+      "Punkt 3.1: Die Aufgaben müssen übersichtlich sein und sich auf einen Ausbildungsberuf beziehen."
+    ]
+  ];
+  var mischeAntworten=true;
+  var liste=[], pos=0, punkte=0;
+  var $=function(id){return document.getElementById(id)};
+  function mische(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+  function start(){
+    liste=mische(aufgaben.slice()); pos=0; punkte=0;
+    $("alle").textContent=liste.length; $("punkte").textContent="0";
+    $("ende").hidden=true; $("spiel").style.display="grid"; zeige();
+  }
+  function zeige(){
+    var a=liste[pos];
+    $("nr").textContent=pos+1; $("balken").style.width=(pos/liste.length*100)+"%";
+    $("frage").textContent=a[0];
+    var box=$("antworten"); box.textContent="";
+    var folge=a[1].map(function(t,i){return i}); if(mischeAntworten) mische(folge);
+    folge.forEach(function(i){
+      var b=document.createElement("button"); b.type="button"; b.textContent=a[1][i];
+      b.addEventListener("click",function(){pruefe(i,b)}); box.appendChild(b); b.dataset.i=i;
+    });
+    $("rueck").hidden=true; $("weiter").hidden=true;
+  }
+  function pruefe(i,knopf){
+    var a=liste[pos], ok=i===a[2];
+    [].forEach.call($("antworten").children,function(b){
+      b.disabled=true;
+      if(+b.dataset.i===a[2]) b.classList.add("richtig");
+    });
+    if(!ok) knopf.classList.add("falsch");
+    if(ok){punkte++; $("punkte").textContent=punkte;}
+    var r=$("rueck"); r.className="rueck "+(ok?"gut":"schlecht"); r.textContent="";
+    var s=document.createElement("b"); s.textContent=ok?"Richtig!":"Das stimmt nicht. Richtig ist: "+a[1][a[2]];
+    var p=document.createElement("span"); p.textContent=a[3];
+    r.appendChild(s); r.appendChild(p); r.hidden=false;
+    var w=$("weiter"); w.textContent=pos===liste.length-1?"Zur Auswertung":"Weiter"; w.hidden=false; w.focus();
+  }
+  $("weiter").addEventListener("click",function(){
+    pos++;
+    if(pos<liste.length){zeige(); $("frage").focus();}
+    else{
+      $("balken").style.width="100%"; $("spiel").style.display="none"; $("ende").hidden=false;
+      $("ergebnis").textContent=punkte+" von "+liste.length+" richtig";
+      var q=punkte/liste.length;
+      $("urteil").textContent=q===1?"Sehr gut, alles richtig!":(q>=0.75?"Gut gemacht. Schauen Sie sich die Fehler noch einmal an und üben Sie erneut.":"Lesen Sie die Punkte im Praktikumsvertrag (AB 1) noch einmal und üben Sie dann erneut.");
+      $("neu").focus();
+    }
+  });
+  $("neu").addEventListener("click",function(){start(); $("frage").focus();});
+  start();
+})();
+</script>
+</body>
+</html>

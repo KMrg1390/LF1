@@ -2,7 +2,8 @@
 
 Webseite für Lernende mit den Arbeitsblättern zu Lernfeld 1 (Wirtschaftstheorie und Wirtschaftspraxis, IBA).
 
-- `index.html`: die Webseite (Startseite mit sechs Kacheln: LS 1 bis LS 5 sowie „Präsentieren und Bewerten“)
+- `index.html`: die Webseite (Startseite mit sieben Kacheln: LS 1 bis LS 5, „Übungen“ mit dem Stationenlernen sowie „Präsentieren und Bewerten“)
+- `ls1-ab1-bilder.html`, `ls2-firmen.html`, `ls2-domino.html`, `ls4-*.html`: Unterseiten und Online-Übungen, jeweils eine eigenständige Datei
 - `materialien/`: die Arbeitsblätter als ausfüllbare PDF-Dateien mit Formularfeldern, die auf der Seite heruntergeladen werden
 
 Neue Arbeitsblätter: Datei in `materialien/` ablegen und in `index.html` in der passenden Lernsituation eine Karte mit Link ergänzen.
